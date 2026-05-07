@@ -1,0 +1,57 @@
+@import './variable';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: $bg-color;
+  transition: background-color 0.3s ease;
+}
+
+body {
+  background-color: $bg-color;
+  color: $text-main;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: $bg-color;
+  color: $text-main;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Universal text color transitions
+h1, h2, h3, h4, h5, h6, p, span, a, label, div {
+  transition: color 0.3s ease;
+}
+
+// Dark Mode - Entire Page
+html.dark-mode {
+  background-color: var(--bg-color);
+}
+
+html.dark-mode, html.dark-mode body, html.dark-mode #root {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+// Universal dark mode text colors
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode h6,
+html.dark-mode p,
+html.dark-mode span,
+html.dark-mode a,
+html.dark-mode label,
+html.dark-mode div {
+  color: var(--text-main);
+}
+

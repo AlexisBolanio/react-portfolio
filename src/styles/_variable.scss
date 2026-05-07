@@ -1,0 +1,66 @@
+// Light Mode Variables (Default)
+$bg-color: #ffffff;
+$card-bg: #ffffff;
+$text-main: #1a1a1a;
+$text-muted: #555555;
+$border-color: #999999;
+$border-radius: 15px;
+
+$btn-blue: #3f51b5;
+$btn-dark: #333333;
+
+$color-html: #f47b20;
+$color-mysql: #1d63ad;
+$color-js: #d4bc13;
+$color-php: #6a1bc9;
+$color-csharp: #d01351;
+$color-unity: #111111;
+
+$proj-red: #7c0a02;
+$proj-lime: #a2ad1d;
+$proj-teal: #20b2aa;
+$proj-brown: #5d4037;
+$proj-green: #006400;
+
+// Dark Mode Variables
+:root.dark-mode {
+  --bg-color: #0f0f0f;
+  --card-bg: #1a1a1a;
+  --text-main: #e8e8e8;
+  --text-muted: #b0b0b0;
+  --border-color: #333333;
+  --btn-blue: #6366f1;
+  --btn-dark: #e8e8e8;
+}
+
+@mixin card-base-bio-certificates {
+  background: $card-bg;
+  border: 1.5px solid $border-color;
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 90%;
+  text-align: justify;
+  color: $text-main;
+}
+
+@mixin card-base-teckStack-Skills {
+  background: $card-bg;
+  border: 1.5px solid $border-color;
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 95%;
+  color: $text-main;
+}
+
+@mixin card-base-experience-projects {
+  background: $card-bg;
+  border: 1.5px solid $border-color;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: $text-main;
+}
+
+@mixin link {
+  color: white;
+  text-decoration: none;
+}
