@@ -10,11 +10,19 @@ body, html, #root {
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 15px;
+  padding: 12px;
   background-color: $bg-color;
   font-family: 'Inter', sans-serif;
   color: $text-main;
   transition: background-color 0.3s ease, color 0.3s ease;
+
+  @media (max-width: $mobile) {
+    padding: 10px;
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    padding: 12px;
+  }
 }
 
 html.dark-mode .container {
@@ -27,6 +35,17 @@ html.dark-mode .container {
   grid-template-columns: 1.5fr 1fr; // Bio is wider
   gap: 15px;
   margin-bottom: 10px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 .gridTwoColsEven {
@@ -34,13 +53,29 @@ html.dark-mode .container {
   grid-template-columns: 1fr 1fr; // Equal width
   gap: 15px;
   margin-bottom: 20px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 .date{
   font-size: 0.9em;
   font-style: italic;
   color: $text-muted;
   transition: color 0.3s ease;
+
+  @media (max-width: $mobile) {
+    font-size: 0.75em;
+  }
 }
+
 .cardBioCertificates {
   @include card-base-bio-certificates;
   background: $card-bg;
@@ -54,12 +89,22 @@ html.dark-mode .container {
     font-weight: 800; 
     color: $text-main;
     transition: color 0.3s ease;
+
+    @media (max-width: $mobile) {
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
   }
   
   p {
     color: $text-main;
     transition: color 0.3s ease;
     line-height: 1.6;
+
+    @media (max-width: $mobile) {
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
   }
 }
 
@@ -76,6 +121,11 @@ html.dark-mode .container {
     font-weight: 800; 
     color: $text-main;
     transition: color 0.3s ease;
+
+    @media (max-width: $mobile) {
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
   }
 }
 
@@ -92,16 +142,30 @@ html.dark-mode .container {
     font-weight: 800; 
     color: $text-main;
     transition: color 0.3s ease;
+
+    @media (max-width: $mobile) {
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
   }
   
   p {
     color: $text-main;
     transition: color 0.3s ease;
     line-height: 1.6;
+
+    @media (max-width: $mobile) {
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
   }
   
   strong {
     color: $text-main;
+
+    @media (max-width: $mobile) {
+      font-size: 0.9rem;
+    }
   }
 }
 
@@ -147,6 +211,17 @@ html.dark-mode .link {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
   button {
     border: 1px solid $border-color;
     padding: 10px 5px;
@@ -155,6 +230,11 @@ html.dark-mode .link {
     border-radius: 8px;
     font-size: 0.75rem;
     transition: all 0.3s ease;
+
+    @media (max-width: $mobile) {
+      padding: 8px 4px;
+      font-size: 0.65rem;
+    }
   }
   .html { background: $color-html; }
   .mysql { background: $color-mysql; }
@@ -172,6 +252,11 @@ html.dark-mode .techGrid button {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+
+  @media (max-width: $mobile) {
+    gap: 8px;
+  }
+
   span {
     background: #e0e0e0;
     padding: 8px 15px;
@@ -180,6 +265,16 @@ html.dark-mode .techGrid button {
     color: #1a1a1a;
     transition: background-color 0.3s ease, color 0.3s ease;
     font-weight: 500;
+
+    @media (max-width: $mobile) {
+      padding: 6px 12px;
+      font-size: 0.7rem;
+    }
+
+    @media (min-width: $tablet) and (max-width: $desktop) {
+      font-size: 0.75rem;
+      padding: 7px 13px;
+    }
   }
 }
 
@@ -192,6 +287,11 @@ html.dark-mode .skillsGrid span {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  @media (max-width: $mobile) {
+    gap: 8px;
+  }
+
   button {
     text-align: left;
     padding: 10px 15px;
@@ -202,20 +302,48 @@ html.dark-mode .skillsGrid span {
     cursor: pointer;
     font-weight: bold;
     transition: all 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    @media (max-width: $mobile) {
+      padding: 8px 12px;
+      font-size: 0.65rem;
+    }
+
+    @media (min-width: $tablet) and (max-width: $desktop) {
+      font-size: 0.7rem;
+      padding: 9px 13px;
+    }
   }
   .pRed { background: $proj-red; }
   .pLime { background: $proj-lime; }
   .pTeal { background: $proj-teal; }
   .pBrown { background: $proj-brown; }
   .pGreen { background: $proj-green; }
-  .flexRow { display: flex; gap: 10px; button { flex: 1; } }
+  .flexRow { 
+    display: flex; 
+    gap: 10px;
+
+    @media (max-width: $mobile) {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button { 
+      flex: 1;
+    }
+  }
 }
 
 .sub { 
   font-size: 0.7rem; 
   font-style: italic; 
   color: $text-muted; 
-  transition: color 0.3s ease; 
+  transition: color 0.3s ease;
+
+  @media (max-width: $mobile) {
+    font-size: 0.6rem;
+  }
 }
 
 html.dark-mode .sub {
@@ -239,6 +367,12 @@ html.dark-mode .sub {
   margin-left: 10px;
   transition: color 0.3s ease;
   border-radius: 5px;
+
+  @media (max-width: $mobile) {
+    padding: 4px;
+    font-size: 0.9rem;
+    margin-left: 8px;
+  }
 
   &:hover {
     color: $btn-blue;
@@ -272,6 +406,14 @@ html.dark-mode .bioText {
   justify-content: space-between;
   padding: 8px 0;
   font-weight: 500;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @media (max-width: $mobile) {
+    padding: 6px 0;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
 }
 
 html.dark-mode .certItem {

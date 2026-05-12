@@ -38,41 +38,29 @@ const Header = () => {
           <img src={myProfilePic} alt="Alexis" />
         </div>
         <div className={styles.nameInfo}> 
-            <div className={styles.nameInfo}>
-              <h1>HI I'M, ALEXIS VENEGAS BOLANIO</h1>
-              <div className={styles.emailContainer} onClick={handleCopy} title="Click to copy email">
-                <span>{email}</span>
-                <button className={styles.copyBtn}>
-                  {copied ? <FaCheck style={{ color: 'green' }} /> : <FaRegCopy />}
-                </button>
-                {copied && <span className={styles.tooltip}>Copied!</span>}
-              </div>
-          </div>
-          <button 
-              className={styles.hireBtn} 
-              onClick={() => setIsModalOpen(true)}
-            >
-              + Hire Me
+          <h1>HI I'M, ALEXIS VENEGAS BOLANIO</h1>
+          <div className={styles.emailContainer} onClick={handleCopy} title="Click to copy email">
+            <span>{email}</span>
+            <button className={styles.copyBtn}>
+              {copied ? <FaCheck style={{ color: 'green' }} /> : <FaRegCopy />}
             </button>
-            <HireModal 
-              isOpen={isModalOpen} 
-              onClose={() => setIsModalOpen(false)} 
-            />
-            <CertModal 
-              isOpen={isResumeOpen}
-              onClose={() => setIsResumeOpen(false)}
-              imgSrc={resumeImage}
-              certName="Resume"
-            />
-              </div>
+            {copied && <span className={styles.tooltip}>Copied!</span>}
+          </div>
+          <a href="https://www.linkedin.com/in/alexis-bolanio-9538a2200/" target="_blank" rel="noopener noreferrer" className={styles.link}>
+            LinkedIn
+          </a>
+        </div>
       </div>
 
       <div className={styles.rightSide}>
         <p>#514 Maligaya Street Bunlo, Bocaue, Bulacan</p>
-        <a href="https://www.linkedin.com/in/alexis-bolanio-9538a2200/" target="_blank" rel="noopener noreferrer" className={styles.link}>
-          LinkedIn
-        </a>
         <div className={styles.actionButtons}>
+          <button 
+            className={styles.hireBtn} 
+            onClick={() => setIsModalOpen(true)}
+          >
+            + Hire Me
+          </button>
           <button className={styles.darkBtn} onClick={handleDownloadCV}>
             <FaDownload /> Download CV
           </button>
@@ -81,6 +69,17 @@ const Header = () => {
           </button>
         </div>
       </div>
+      
+      <HireModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
+      <CertModal 
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+        imgSrc={resumeImage}
+        certName="Resume"
+      />
     </header>
   );
 };

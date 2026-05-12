@@ -6,16 +6,34 @@
   background: rgba(0, 0, 0, 0.7);
   display: flex; justify-content: center; align-items: center;
   z-index: 1000;
+  padding: 10px;
+
+  @media (max-width: $mobile) {
+    padding: 15px;
+  }
 }
 
 .modal {
   background: $card-bg;
   padding: 2rem;
   border-radius: 15px;
-  width: 90%; max-width: 400px;
+  width: 90%; 
+  max-width: 400px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   transition: background-color 0.3s ease;
   color: $text-main;
+
+  @media (max-width: $mobile) {
+    padding: 1.5rem;
+    max-width: 100%;
+    width: 90%;
+    border-radius: 12px;
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    max-width: 350px;
+    padding: 1.75rem;
+  }
 
   h2 { 
     margin-bottom: 1.5rem; 
@@ -23,10 +41,25 @@
     font-weight: 900;
     color: $text-main;
     transition: color 0.3s ease;
+
+    @media (max-width: $mobile) {
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    @media (min-width: $tablet) and (max-width: $desktop) {
+      font-size: 1.4rem;
+    }
   }
 
   form {
-    display: flex; flex-direction: column; gap: 15px;
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px;
+
+    @media (max-width: $mobile) {
+      gap: 12px;
+    }
     
     input, textarea {
       padding: 12px; 
@@ -36,6 +69,13 @@
       background: $bg-color;
       color: $text-main;
       transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      font-size: 0.9rem;
+
+      @media (max-width: $mobile) {
+        padding: 10px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+      }
       
       &::placeholder {
         color: $text-muted;
@@ -47,12 +87,27 @@
       }
     }
     
-    textarea { height: 100px; resize: none; }
+    textarea { 
+      height: 100px; 
+      resize: none;
+
+      @media (max-width: $mobile) {
+        height: 90px;
+      }
+    }
   }
 }
 
 .actions {
-  display: flex; gap: 10px; margin-top: 10px;
+  display: flex; 
+  gap: 10px; 
+  margin-top: 10px;
+
+  @media (max-width: $mobile) {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
   button { 
     flex: 1; 
     padding: 10px; 
@@ -63,6 +118,13 @@
     background: $bg-color;
     color: $text-main;
     transition: all 0.3s ease;
+    font-size: 0.9rem;
+
+    @media (max-width: $mobile) {
+      padding: 8px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
   }
   
   .sendBtn { 
@@ -83,6 +145,11 @@
   font-weight: bold;
   color: $text-main;
   transition: color 0.3s ease;
+
+  @media (max-width: $mobile) {
+    font-size: 0.75rem;
+    margin-top: 8px;
+  }
 }
 
 :root.dark-mode .modal {

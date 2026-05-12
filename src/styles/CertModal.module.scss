@@ -7,24 +7,52 @@
   display: flex; justify-content: center; align-items: center;
   z-index: 2000;
   cursor: pointer;
+  padding: 10px;
+
+  @media (max-width: $mobile) {
+    padding: 8px;
+  }
 }
 
 .modal {
   background: $card-bg;
   border-radius: 12px;
-  width: 90%; max-width: 800px;
+  width: 90%; 
+  max-width: 800px;
   max-height: 90vh;
   overflow: hidden;
-  display: flex; flex-direction: column;
+  display: flex; 
+  flex-direction: column;
   cursor: default;
   box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   transition: background-color 0.3s ease;
 
+  @media (max-width: $mobile) {
+    width: 95%;
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 8px;
+  }
+
+  @media (min-width: $tablet) and (max-width: $desktop) {
+    max-width: 90vw;
+    max-height: 85vh;
+  }
+
   .header {
     padding: 15px 20px;
     border-bottom: 1px solid $border-color;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
     transition: border-color 0.3s ease;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    @media (max-width: $mobile) {
+      padding: 12px 15px;
+      gap: 8px;
+    }
     
     h3 { 
       margin: 0; 
@@ -32,6 +60,15 @@
       font-weight: bold; 
       color: $text-main;
       transition: color 0.3s ease;
+      flex: 1;
+
+      @media (max-width: $mobile) {
+        font-size: 0.9rem;
+      }
+
+      @media (min-width: $tablet) and (max-width: $desktop) {
+        font-size: 0.95rem;
+      }
     }
     
     .closeBtn {
@@ -41,22 +78,45 @@
       cursor: pointer; 
       color: $text-muted;
       transition: color 0.3s ease;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      @media (max-width: $mobile) {
+        font-size: 1rem;
+        padding: 4px;
+      }
       
-      &:hover { color: $text-main; }
+      &:hover { 
+        color: $text-main; 
+      }
     }
   }
 
   .body {
     padding: 10px;
     overflow-y: auto;
-    display: flex; justify-content: center; align-items: center;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
     background: $card-bg;
     transition: background-color 0.3s ease;
+    flex: 1;
+
+    @media (max-width: $mobile) {
+      padding: 8px;
+    }
     
     img {
       max-width: 100%;
       height: auto;
       border-radius: 4px;
+      max-height: calc(85vh - 60px);
+
+      @media (max-width: $mobile) {
+        max-height: calc(85vh - 50px);
+      }
     }
   }
 }
